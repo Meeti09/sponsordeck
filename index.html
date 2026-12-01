@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sponsor Mumbai Builds, a 36-hour hybrid student hackathon on 7 February 2027. Choose a Platinum, Gold or Silver tier and see every benefit.">
+<meta name="theme-color" content="#060A08">
+<meta property="og:title" content="Mumbai Builds Sponsorship 2027">
+<meta property="og:description" content="Put your brand where Mumbai builds. Three sponsorship tiers from ₹50,000.">
+<meta property="og:type" content="website"><title>Mumbai Builds Sponsorship</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter+Tight:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a night-time Mumbai proposal. Live node-network canvas behind everything, one giant headline, a skyline and sea-link band closing the hero, then a tier selector that behaves like a product configurator. Single dark look by choice. */
+:root{
+  --bg:#060A08; --bg2:#0B1410; --line:rgba(234,242,236,.13); --fg:#EEF3EF; --mute:#93A89C;
+  --green:#4CE08A; --saffron:#FF9F43; --gold:#F2C14E; --silver:#C9D1CC; --ink:#04100A;
+  --display:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;
+  --body:'Inter Tight','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:96px 96px;opacity:.35;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 75%)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;z-index:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(76,224,138,.13),transparent 62%);transform:translate(50vw,40vh)}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.green{color:var(--green)}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));
+  transition:transform .9s cubic-bezier(.77,0,.18,1);animation:ldFallback .01s 3.2s forwards}
+.loader.done{transform:translateY(-101%)}
+.ld-top{display:flex;justify-content:space-between}
+.ld-num{font-family:var(--display);font-weight:300;font-size:clamp(7rem,28vw,24rem);line-height:.8;text-align:right;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ld-bar{height:2px;background:var(--line)}.ld-bar i{display:block;height:100%;width:0;background:var(--green)}
+@keyframes ldFallback{to{visibility:hidden}}
+
+/* progress + nav */
+.progress{position:fixed;left:0;top:0;right:0;height:2px;z-index:60}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--saffron),var(--green));transform-origin:0 50%;transform:scaleX(0)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px)}
+.nav::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg) 35%,transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.mark{width:30px;height:30px}
+.nav-r{display:flex;align-items:center;gap:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:16px;
+  background:rgba(6,10,8,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,color .25s,border-color .25s,transform .25s;cursor:pointer;font-family:var(--body);color:var(--fg)}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.primary{background:var(--green);color:var(--ink);border-color:var(--green);font-weight:600}
+.btn.primary:hover{background:var(--fg);border-color:var(--fg);color:var(--ink);transform:translateY(-2px)}
+.nav .btn{padding:10px 18px;font-size:15px}
+
+/* hero */
+.hero{padding-top:128px}
+.hero .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:56px}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(3.1rem,10.2vw,10.5rem);line-height:.92;max-width:13ch}
+h1 em,h2 em{font-style:normal;color:var(--green)}
+.hero .sub{max-width:34em;font-size:clamp(1.05rem,1.7vw,1.35rem);color:var(--mute);margin:36px 0 40px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--line)}
+.stat{padding:28px 24px 28px 0;min-width:0}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-weight:300;font-size:clamp(2.4rem,5.4vw,5.2rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.4em;color:var(--green);margin-left:.15em;letter-spacing:0}
+.stat span{display:block;margin-top:12px}
+.note{margin:0 0 0;padding-bottom:12px}
+.skywrap{position:relative;height:clamp(150px,18vw,250px);margin-top:8px;overflow:hidden}
+.skywrap svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.bld{fill:#0A130F;stroke:rgba(76,224,138,.28);stroke-width:1}
+.win{fill:#FFD27A;opacity:0;animation:tw 5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0}45%,60%{opacity:.85}}
+.sl{stroke:var(--green);fill:none;stroke-width:1.4;filter:drop-shadow(0 0 5px rgba(76,224,138,.7))}
+.sl-c{stroke:rgba(76,224,138,.55);stroke-width:1}
+.water{stroke:rgba(255,159,67,.55);stroke-width:1;stroke-dasharray:30 18;animation:wv 6s linear infinite}
+@keyframes wv{to{stroke-dashoffset:-96}}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;background:rgba(6,10,8,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.marq-t{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq span{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2.4rem);padding:18px 28px;white-space:nowrap;letter-spacing:-.02em}
+.marq span:nth-child(even){color:var(--saffron)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:clamp(88px,12vw,168px) 0 0}
+.eyebrow{display:flex;gap:14px;align-items:center;margin-bottom:28px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--green)}
+h2{font-size:clamp(2.4rem,6.4vw,6rem);line-height:.98;max-width:15ch}
+.lead{max-width:36em;color:var(--mute);margin:26px 0 0;font-size:clamp(1.02rem,1.5vw,1.25rem)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block}
+
+/* pillars */
+.pillars{margin-top:64px;border-top:1px solid var(--line)}
+.pillar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding:34px 0;border-bottom:1px solid var(--line);align-items:center;transition:padding .4s,background .4s}
+.pillar h3{font-size:clamp(1.9rem,4.4vw,4rem);line-height:1;font-weight:600;transition:color .3s,transform .4s}
+.pillar p{margin:0;color:var(--mute);max-width:30em}
+.pillar:hover{padding-left:20px;background:linear-gradient(90deg,rgba(76,224,138,.08),transparent)}
+.pillar:hover h3{color:var(--green)}
+
+/* event */
+.event{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:64px;align-items:start}
+.tl{position:relative;padding-left:44px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-fill{position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--saffron),var(--green));transform-origin:50% 0;transform:scaleY(.12)}
+.tl li{list-style:none;position:relative;padding-bottom:44px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-44px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
+.tl li.fin::before{background:var(--green);box-shadow:0 0 0 6px rgba(76,224,138,.2),0 0 24px var(--green)}
+.tl ul,.sched{margin:0;padding:0}
+.tl h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin-top:6px;font-weight:600}
+.tl p{margin:6px 0 0;color:var(--mute)}
+.day{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,40px);background:rgba(11,20,16,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.day h3{font-size:clamp(1.8rem,3vw,2.6rem);margin:10px 0 6px}
+.day>p{margin:0 0 24px;color:var(--mute)}
+.sched li{list-style:none;display:grid;grid-template-columns:110px 1fr;gap:12px;padding:15px 12px;border-top:1px solid var(--line);border-radius:10px;margin:0 -12px}
+.sched li span:first-child{font-family:var(--mono);font-size:14px;color:var(--mute);padding-top:3px}
+.sched li.hot{background:var(--saffron);color:var(--ink);border-top-color:transparent}
+.sched li.hot span:first-child{color:var(--ink)}
+.sched li.hot b{font-weight:700}
+.sched li+li.hot{margin-top:-1px}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:64px;perspective:1000px}
+.track{position:relative;border:1px solid var(--line);border-radius:28px;padding:36px 32px 40px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;
+  background:rgba(11,20,16,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .3s}
+.track:hover{border-color:var(--green)}
+.track::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(76,224,138,.14),transparent 60%);opacity:0;transition:opacity .3s}
+.track:hover::after{opacity:1}
+.track h3{font-size:clamp(1.7rem,2.6vw,2.3rem);font-weight:600;line-height:1.05;margin-bottom:14px}
+.track p{margin:0;color:var(--mute);font-size:17px}
+.track.sp{background:var(--saffron);color:var(--ink);border-color:var(--saffron)}
+.track.sp p,.track.sp .mono{color:rgba(4,16,10,.75)}
+.track.sp::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.35),transparent 60%)}
+.tag{display:inline-block;width:fit-content;padding:6px 12px;border:1px solid currentColor;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* packages */
+.pk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:20px;margin-top:64px;align-items:stretch}
+.tabs{display:flex;flex-direction:column;gap:14px}
+.tab{--c:var(--green);text-align:left;cursor:pointer;font:inherit;color:var(--fg);border:1px solid var(--line);border-radius:24px;padding:26px 28px;background:rgba(11,20,16,.72);
+  display:flex;flex-direction:column;gap:6px;transition:border-color .3s,background .3s,transform .3s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tab:hover{transform:translateX(6px);border-color:var(--c)}
+.tab[aria-selected="true"]{background:var(--c);color:var(--ink);border-color:var(--c)}
+.tab[aria-selected="true"] .mono{color:rgba(4,16,10,.72)}
+.tab b{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+.tab .pr{font-family:var(--display);font-size:clamp(1.3rem,2vw,1.7rem);font-weight:400;font-variant-numeric:tabular-nums}
+.tab[data-i="1"]{--c:var(--gold)}.tab[data-i="2"]{--c:var(--silver)}
+.panel{--c:var(--green);border:1px solid var(--c);border-radius:28px;padding:clamp(24px,3vw,44px);background:rgba(11,20,16,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .4s;min-width:0}
+.panel-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-bottom:20px}
+.panel-h h3{font-size:clamp(2rem,4vw,3.4rem);line-height:1;color:var(--c);transition:color .4s}
+.panel-h p{margin:10px 0 0;color:var(--mute);max-width:26em}
+.count{text-align:right}.count b{font-family:var(--display);font-size:clamp(2.4rem,4.4vw,3.8rem);font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.meter{height:4px;border-radius:4px;background:var(--line);margin-bottom:22px;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--c);transform-origin:0 50%;transition:background .4s}
+.bl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.bl li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35;min-width:0}
+.bl .ck{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-top:1px;background:var(--c);color:var(--ink)}
+.bl .ck svg{width:12px;height:12px}
+.bl li.no{color:rgba(147,168,156,.55);text-decoration:line-through;text-decoration-color:rgba(147,168,156,.35)}
+.bl li.no .ck{background:transparent;border:1px solid var(--line);color:transparent}
+
+/* partners */
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.chip{padding:14px 22px;border:1px dashed rgba(76,224,138,.5);border-radius:999px;font-size:17px;transition:background .3s,color .3s}
+.chip:hover{background:var(--green);color:var(--ink)}
+
+/* contact */
+.contact{padding-bottom:clamp(72px,10vw,140px)}
+.contact h2{font-size:clamp(3rem,9.4vw,9rem);max-width:11ch;line-height:.92}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.person{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,40px);background:rgba(11,20,16,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);min-width:0}
+.person h3{font-size:clamp(1.8rem,3vw,2.6rem);margin:8px 0 22px;font-weight:600}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);min-width:0}
+.line span{overflow-wrap:anywhere;font-size:17px;min-width:0}
+.copy{flex:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;transition:.25s}
+.copy:hover{border-color:var(--green);color:var(--green)}
+.big-cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));background:rgba(6,10,8,.8)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.reserve{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.reserve .btn.primary{background:var(--c);border-color:var(--c)}
+.reserve .btn.primary:hover{background:var(--fg);border-color:var(--fg)}
+.enq{margin-top:20px;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,40px);background:rgba(11,20,16,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.enq h3{font-size:clamp(1.8rem,3vw,2.6rem);margin:8px 0 8px;font-weight:600}
+.enq>p{margin:0 0 26px;color:var(--mute);max-width:34em}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:17px;color:var(--fg);background:rgba(6,10,8,.75);border:1px solid var(--line);border-radius:14px;padding:14px 16px;width:100%;min-width:0}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--green)}
+.prev{margin:22px 0 0;padding:18px 20px;border:1px dashed var(--line);border-radius:14px;white-space:pre-wrap;color:var(--mute);font-size:16px;overflow-wrap:anywhere}
+.enq .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+@media (max-width:860px){.fg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .nav-r .mono{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .pillar,.event,.pk,.people{grid-template-columns:minmax(0,1fr)}
+  .tracks{grid-template-columns:minmax(0,1fr)}
+  .track{min-height:0}
+  .bl{grid-template-columns:minmax(0,1fr)}
+  .tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .tab{flex:1 0 190px}
+  .tab:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-top"><span class="mono">Mumbai Builds</span><span class="mono">Sponsorship 2027</span></div>
+  <div class="ld-num"><span id="ldn">0</span></div>
+  <div class="ld-bar"><i id="ldbar"></i></div>
+</div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mumbai Builds, back to top">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 28V6l6.5 10L16 6l6.5 10L29 6v22" stroke="#4CE08A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M3 28h26" stroke="#FF9F43" stroke-width="2.6" stroke-linecap="round"/></svg>
+      Mumbai Builds
+    </a>
+    <div class="nav-r"><span class="mono">Sponsorship proposal · 2027</span><a class="btn primary" href="#packages">Choose a tier</a></div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="meta"><span class="mono">(Sponsorship proposal 2027)</span><span class="mono">7 Feb 2027 · Raut House, Thane</span></div>
+    <h1 class="split">Put your brand where Mumbai <em>builds.</em></h1>
+    <p class="sub">Mumbai Builds is a 36-hour hybrid hackathon for undergraduate builders across Mumbai, Thane, Palghar and Raigad. Back it with one of three tiers, starting at ₹50,000.</p>
+    <div class="cta-row"><a class="btn primary" href="#packages">See the packages ↗</a><a class="btn" href="#contact">Talk to the team</a></div>
+    <div class="stats">
+      <div class="stat"><b data-count="10000" data-suffix="+">10,000+</b><span class="mono">Students we aim to reach</span></div>
+      <div class="stat"><b data-count="2000" data-suffix="+">2,000+</b><span class="mono">Teams we aim to register</span></div>
+      <div class="stat"><b data-count="36">36<small>hrs</small></b><span class="mono">Hybrid hackathon</span></div>
+      <div class="stat"><b data-count="50000" data-prefix="₹">₹50,000</b><span class="mono">Prize pool, up to</span></div>
+    </div>
+    <p class="note mono">Reach and team figures are targets for the first edition.</p>
+  </div>
+  <div class="skywrap"><svg id="sky" viewBox="0 0 1600 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of the Mumbai skyline and the Bandra-Worli Sea Link at night"></svg></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-t" id="marq"></div></div>
+
+<section class="s" id="why">
+  <div class="wrap">
+    <div class="eyebrow mono" data-rv>(01) Why partner</div>
+    <h2 class="split">Four reasons to be in the room.</h2>
+    <div class="pillars">
+      <div class="pillar" data-rv><h3>Brand visibility</h3><p>Your name on the banners, the website, the social channels, the trophies and every certificate we hand out.</p></div>
+      <div class="pillar" data-rv><h3>Student engagement</h3><p>Workshops, a sponsor session and a dedicated WhatsApp community that talks to your brand all season.</p></div>
+      <div class="pillar" data-rv><h3>Talent access</h3><p>Meet undergraduates who ship a working proof of concept before they ever reach the finale.</p></div>
+      <div class="pillar" data-rv><h3>Product showcase</h3><p>Set a challenge in the Sponsor Track and put your APIs, tools and credits in builders' hands.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="event">
+  <div class="wrap">
+    <div class="eyebrow mono" data-rv>(02) The event</div>
+    <h2 class="split">From registration to the finale.</h2>
+    <div class="event">
+      <ul class="tl" id="tl">
+        <div class="tl-fill" id="tlfill"></div>
+        <li data-rv><span class="mono">10 Oct 2026</span><h3>Registration opens</h3><p>Teams of four sign up. Inter-college teams are welcome.</p></li>
+        <li data-rv><span class="mono">11 Oct 2026</span><h3>Round 1 goes live</h3><p>Problem statements publish online. Teams submit an approach and a working proof of concept.</p></li>
+        <li data-rv><span class="mono">12 Jan 2027</span><h3>Registration and Round 1 close</h3><p>Finalists are selected.</p></li>
+        <li data-rv><span class="mono">6 Feb 2027</span><h3>Final problem released</h3><p>It drops the night before, and the 36-hour sprint begins.</p></li>
+        <li class="fin" data-rv><span class="mono">7 Feb 2027</span><h3>Grand Finale</h3><p>One intensive day of building, judging and results.</p></li>
+      </ul>
+      <div class="day" data-rv>
+        <span class="tag green">Finale day</span>
+        <h3>7 February, 8 AM to 6 PM</h3>
+        <p>Raut House, Rkdemy Classes, Thane</p>
+        <ul class="sched">
+          <li><span>8:00 AM</span><span>Check-in</span></li>
+          <li class="hot"><span>9:30 AM</span><span><b>Sponsor session</b>, your stage</span></li>
+          <li><span>10:30 AM</span><span>Building begins</span></li>
+          <li><span>1:30 PM</span><span>Lunch</span></li>
+          <li><span>3:30 PM</span><span>Presentation and evaluation</span></li>
+          <li><span>5:30 PM</span><span>Results</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="tracks">
+  <div class="wrap">
+    <div class="eyebrow mono" data-rv>(03) Tracks</div>
+    <h2 class="split">Three tracks. One could be yours.</h2>
+    <div class="tracks">
+      <article class="track" data-rv><div><span class="tag green">Track 1</span></div><div><h3>AI, Emerging Tech &amp; Digital Innovation</h3><p>Applied AI, generative AI, ML and automation, judged on engineering rigour, scalability and real-world impact.</p></div></article>
+      <article class="track" data-rv><div><span class="tag green">Track 2</span></div><div><h3>Tech for Good &amp; Social Impact</h3><p>Products that solve problems for real communities. Full problem statements publish on 11 Oct 2026.</p></div></article>
+      <article class="track sp" data-rv><div><span class="tag">Sponsor Track</span></div><div><h3>Your challenge, your stack.</h3><p>Set the brief, open your APIs and credits, and watch teams build on what you make.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="packages">
+  <div class="wrap">
+    <div class="eyebrow mono" data-rv>(04) Sponsorship</div>
+    <h2 class="split">Pick a tier. See exactly what you get.</h2>
+    <p class="lead" data-rv>Select a tier to see every benefit it includes. Struck-through items belong to a higher tier.</p>
+    <div class="pk">
+      <div class="tabs" role="tablist" aria-label="Sponsorship tiers" id="tabs">
+        <button class="tab" role="tab" data-i="0" aria-selected="true"><span class="mono">Title sponsor</span><b>Platinum</b><span class="pr">₹1,50,000</span></button>
+        <button class="tab" role="tab" data-i="1" aria-selected="false"><span class="mono">Co-Powered by</span><b>Gold</b><span class="pr">₹1,00,000</span></button>
+        <button class="tab" role="tab" data-i="2" aria-selected="false"><span class="mono">Associate sponsor</span><b>Silver</b><span class="pr">₹50,000</span></button>
+      </div>
+      <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="inkind">
+  <div class="wrap">
+    <div class="eyebrow mono" data-rv>(05) Beyond cash</div>
+    <h2 class="split">Prefer to partner in kind?</h2>
+    <p class="lead" data-rv>These partner slots are open for 2027. Tell us what you can bring.</p>
+    <div class="chips" data-rv>
+      <span class="chip">Knowledge partner</span><span class="chip">Academic partner</span><span class="chip">Venue partner</span><span class="chip">Platform partner</span><span class="chip">Community partner</span>
+    </div>
+  </div>
+</section>
+
+<section class="s contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow mono" data-rv>(06) Next step</div>
+    <h2 class="split">Shall we build it together?</h2>
+    <p class="lead" data-rv>Pick a tier and write to the sponsorship desk. We will confirm the details with you directly.</p>
+    <div class="people">
+      <div class="person" data-rv><span class="mono">Sponsorship desk</span><h3>Ashish Bansode</h3>
+        <div class="line"><span id="p1">+91 9969887121</span><button class="copy" data-t="p1">Copy</button></div>
+        <div class="line"><span id="e1">ashishrsb@gmail.com</span><button class="copy" data-t="e1">Copy</button></div></div>
+      <div class="person" data-rv><span class="mono">Sponsorship desk</span><h3>Piyush Gandhi</h3>
+        <div class="line"><span id="p2">+91 9423194031</span><button class="copy" data-t="p2">Copy</button></div>
+        <div class="line"><span id="e2">gandhipiyush07@gmail.com</span><button class="copy" data-t="e2">Copy</button></div></div>
+    </div>
+    <form class="enq" id="enq" data-rv autocomplete="off">
+      <span class="mono">Sponsorship enquiry</span>
+      <h3>Tell us who you are.</h3>
+      <p>Fill this in and send it to Ashish on WhatsApp in one tap. The message writes itself as you type.</p>
+      <div class="fg">
+        <div class="fld"><label class="mono" for="f-name">Your name</label><input id="f-name" type="text" placeholder="Aarav Mehta"></div>
+        <div class="fld"><label class="mono" for="f-co">Company</label><input id="f-co" type="text" placeholder="Acme Technologies"></div>
+        <div class="fld"><label class="mono" for="f-tier">Tier</label><select id="f-tier"><option>Platinum</option><option>Gold</option><option>Silver</option><option>In-kind partner</option></select></div>
+        <div class="fld"><label class="mono" for="f-role">Your role</label><input id="f-role" type="text" placeholder="Marketing lead"></div>
+        <div class="fld full"><label class="mono" for="f-msg">Anything we should know</label><textarea id="f-msg" placeholder="We would like to run a challenge in the Sponsor Track."></textarea></div>
+      </div>
+      <p class="prev" id="f-prev" aria-live="polite"></p>
+      <div class="acts"><a class="btn primary" id="f-wa" href="#contact" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="copy" type="button" id="f-copy">Copy message</button></div>
+    </form>
+    <div class="big-cta" data-rv><a class="btn primary" href="https://www.mumbaibuilds.tech/" target="_blank" rel="noopener">Visit mumbaibuilds.tech ↗</a><span class="mono">Build what matters.</span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="mono">© 2026 Mumbai Builds</span><span class="mono">Sponsorship proposal · 2027 edition</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasG = !!window.gsap;
+  if (hasG && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- marquee ---------- */
+  var words = ['Build what matters','Brand visibility','Student engagement','Talent access','Product showcase','36-hour hybrid','7 February 2027'];
+  var m = document.getElementById('marq'), mh = '';
+  for (var k = 0; k < 4; k++) words.forEach(function(w){ mh += '<span>' + w + '</span><span aria-hidden="true">/</span>'; });
+  m.innerHTML = mh;
+
+  /* ---------- skyline + sea link ---------- */
+  (function(){
+    var s = document.getElementById('sky'), seed = 11;
+    function r(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var h = '', x = -10;
+    while (x < 1090) {
+      var w = 18 + r() * 44, ht = 34 + r() * r() * 150 + 18;
+      h += '<rect class="bld" x="' + x.toFixed(1) + '" y="' + (200 - ht).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + ht.toFixed(1) + '"/>';
+      var cols = Math.floor(w / 9), rows = Math.floor(ht / 16);
+      for (var a = 0; a < rows; a++) for (var c = 0; c < cols; c++) if (r() < .17)
+        h += '<rect class="win" x="' + (x + 4 + c * 9).toFixed(1) + '" y="' + (200 - ht + 7 + a * 16) + '" width="3" height="5" style="animation-delay:-' + (r() * 5).toFixed(2) + 's"/>';
+      x += w + 2 + r() * 6;
+    }
+    /* Bandra-Worli Sea Link: two pylons, deck, stay cables */
+    var deck = 150, towers = [1300, 1490];
+    h += '<path class="sl" d="M1090 ' + deck + ' L1600 ' + deck + '"/>';
+    for (var p = 1110; p < 1600; p += 55) h += '<path class="sl-c" d="M' + p + ' ' + deck + ' L' + p + ' 200"/>';
+    towers.forEach(function(tx){
+      h += '<path class="sl" d="M' + (tx - 9) + ' 200 L' + tx + ' 28 L' + (tx + 9) + ' 200"/>';
+      for (var i = 0; i < 9; i++) {
+        var dx = 26 + i * 30, ty = 36 + i * 3;
+        h += '<path class="sl-c" d="M' + tx + ' ' + ty + ' L' + (tx - dx) + ' ' + deck + '"/>';
+        h += '<path class="sl-c" d="M' + tx + ' ' + ty + ' L' + (tx + dx) + ' ' + deck + '"/>';
+      }
+    });
+    h += '<path class="water" d="M0 212 L1600 212"/><path class="water" style="animation-direction:reverse" d="M0 224 L1600 224"/>';
+    s.innerHTML = h;
+  })();
+
+  /* ---------- node-network background ---------- */
+  var cv = document.getElementById('bg'), cx = cv.getContext('2d');
+  var W, H, DPR, pts = [], mouse = { x: -9999, y: -9999 };
+  function size(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var n = Math.min(130, Math.floor(W * H / 15000));
+    pts = [];
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.4 + .7, c: Math.random() < .13 ? '255,159,67' : '76,224,138' });
+  }
+  function draw(step){
+    cx.clearRect(0, 0, W, H);
+    var i, j, a, b, dx, dy, d, L = 150;
+    for (i = 0; i < pts.length; i++) {
+      a = pts[i];
+      if (step) {
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+        dx = a.x - mouse.x; dy = a.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 130 && d > 1) { a.x += dx / d * .9; a.y += dy / d * .9; }
+      }
+      for (j = i + 1; j < pts.length; j++) {
+        b = pts[j]; dx = a.x - b.x; dy = a.y - b.y; d = dx * dx + dy * dy;
+        if (d < L * L) { cx.strokeStyle = 'rgba(76,224,138,' + (.2 * (1 - Math.sqrt(d) / L)).toFixed(3) + ')'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+      }
+      dx = a.x - mouse.x; dy = a.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 190) { cx.strokeStyle = 'rgba(255,159,67,' + (.55 * (1 - d / 190)).toFixed(3) + ')'; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); }
+      cx.fillStyle = 'rgba(' + a.c + ',.85)'; cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, 6.283); cx.fill();
+    }
+  }
+  function loop(){ draw(true); requestAnimationFrame(loop); }
+  size(); window.addEventListener('resize', size);
+  if (reduce) draw(false); else loop();
+
+  var glow = document.getElementById('glow');
+  window.addEventListener('pointermove', function(e){
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    glow.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+  }, { passive: true });
+  window.addEventListener('pointerleave', function(){ mouse.x = mouse.y = -9999; });
+
+  /* ---------- smooth scroll + progress ---------- */
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: .1 });
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (hasG && window.ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else { (function f(t){ lenis.raf(t); requestAnimationFrame(f); })(0); }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t = document.querySelector(a.getAttribute('href'));
+      if (!t || !lenis) return;
+      e.preventDefault(); lenis.scrollTo(t, { offset: -64 });
+    });
+  });
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- word-mask headlines ---------- */
+  document.querySelectorAll('.split').forEach(function(el){
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(c){
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(tok){
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) frag.appendChild(document.createTextNode(' '));
+            else { var o = document.createElement('span'); o.className = 'w'; var i = document.createElement('span'); i.textContent = tok; o.appendChild(i); frag.appendChild(o); }
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1) walk(c);
+      });
+    })(el);
+  });
+
+  /* ---------- count up ---------- */
+  function fmt(n){ return Math.round(n).toLocaleString('en-IN'); }
+  function countUp(el){
+    var to = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    var small = el.querySelector('small'), tail = small ? small.outerHTML : '';
+    var o = { v: 0 };
+    gsap.to(o, { v: to, duration: 1.8, ease: 'power3.out', onUpdate: function(){ el.innerHTML = pre + fmt(o.v) + suf + tail; }, onComplete: function(){ el.innerHTML = pre + fmt(to) + suf + tail; } });
+  }
+
+  /* ---------- intro + scroll animation ---------- */
+  function intro(){
+    if (!hasG || reduce) return;
+    gsap.from('.hero .split .w>span', { yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: .07 });
+    gsap.from('.hero .meta,.hero .sub,.hero .cta-row', { y: 24, opacity: 0, duration: .9, ease: 'power3.out', stagger: .12, delay: .35 });
+    gsap.from('.stat', { y: 30, opacity: 0, duration: .9, ease: 'power3.out', stagger: .1, delay: .6 });
+    gsap.from('.skywrap svg', { yPercent: 25, opacity: 0, duration: 1.4, ease: 'power3.out', delay: .5 });
+    document.querySelectorAll('.stat b[data-count]').forEach(function(b){ countUp(b); });
+  }
+  if (hasG && window.ScrollTrigger && !reduce) {
+    document.querySelectorAll('.split').forEach(function(el){
+      if (el.closest('.hero')) return;
+      gsap.from(el.querySelectorAll('.w>span'), { yPercent: 115, duration: 1, ease: 'power4.out', stagger: .06, scrollTrigger: { trigger: el, start: 'top 88%' } });
+    });
+    gsap.utils.toArray('[data-rv]').forEach(function(el){
+      gsap.from(el, { y: 44, opacity: .12, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
+    });
+    gsap.fromTo('#tlfill', { scaleY: .1 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#tl', start: 'top 70%', end: 'bottom 60%', scrub: .6 } });
+    gsap.to('#bg', { opacity: .55, scrollTrigger: { trigger: '#packages', start: 'top bottom', end: 'top 30%', scrub: true } });
+  }
+
+  /* ---------- track hover tilt ---------- */
+  document.querySelectorAll('.track').forEach(function(t){
+    t.addEventListener('pointermove', function(e){
+      var b = t.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+      t.style.setProperty('--ry', ((px - .5) * 7).toFixed(2) + 'deg');
+      t.style.setProperty('--rx', ((.5 - py) * 7).toFixed(2) + 'deg');
+      t.style.setProperty('--mx', (px * 100) + '%'); t.style.setProperty('--my', (py * 100) + '%');
+    });
+    t.addEventListener('pointerleave', function(){ t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+  });
+
+  /* ---------- tier configurator ---------- */
+  var BEN = [
+    ['Name before “Mumbai Builds” (Powered by)', 1,0,0],
+    ['Name after “Mumbai Builds” (Co-Powered by)', 1,1,0],
+    ['Hoardings, standees and banners on site', 1,1,0],
+    ['Special posts, stories and ads', 1,1,0],
+    ['General posts, stories and ads', 1,1,1],
+    ['Company name in our social bios', 1,1,0],
+    ['LinkedIn post tag', 1,1,0],
+    ['Special prize that tags your company', 1,1,1],
+    ['Logo on the official website', 1,1,1],
+    ['Registration campaign on student platforms', 1,1,1],
+    ['WhatsApp community promotion', 1,1,1],
+    ['Dedicated WhatsApp community', 1,1,1],
+    ['Trophies with your brand name', 1,0,0],
+    ['Certificates with your logo', 1,1,1],
+    ['Logo on T-shirts', 1,1,0],
+    ['Swag in participant kits', 1,1,0],
+    ['Workshop or hands-on session', 1,0,0],
+    ['20-minute sponsor session', 1,1,0]
+  ];
+  var TIERS = [
+    { n: 'Platinum', role: 'Title sponsor', price: '₹1,50,000', c: '#4CE08A', t: 'Own the event: the title, the stage, the trophies and a hands-on session of your own.' },
+    { n: 'Gold', role: 'Co-Powered by', price: '₹1,00,000', c: '#F2C14E', t: 'Share the title with a 20-minute stage slot and your brand on site and on shirts.' },
+    { n: 'Silver', role: 'Associate sponsor', price: '₹50,000', c: '#C9D1CC', t: 'Stay visible all season through the website, community, certificates and a branded prize.' }
+  ];
+  function wa(text){ return 'https://wa.me/919969887121?text=' + encodeURIComponent(text); }
+  var CHECK = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var panel = document.getElementById('panel'), tabs = document.querySelectorAll('.tab');
+  function render(i, animate){
+    var T = TIERS[i], have = BEN.filter(function(b){ return b[i + 1]; }).length;
+    panel.style.setProperty('--c', T.c);
+    var li = BEN.map(function(b){ return '<li class="' + (b[i + 1] ? 'yes' : 'no') + '"><span class="ck">' + CHECK + '</span><span>' + b[0] + (b[i + 1] ? '' : '<span class="sr" style="position:absolute;left:-9999px"> (not included)</span>') + '</span></li>'; }).join('');
+    panel.innerHTML = '<div class="panel-h"><div><span class="mono">' + T.role + ' · ' + T.price + '</span><h3>' + T.n + '</h3><p>' + T.t + '</p></div><div class="count"><b>' + have + '<span style="color:var(--mute);font-size:.5em"> / ' + BEN.length + '</span></b><br><span class="mono">benefits included</span></div></div><div class="meter"><i id="mt"></i></div><ul class="bl">' + li + '</ul><div class="reserve"><a class="btn primary" target="_blank" rel="noopener" href="' + wa('Hello Mumbai Builds team, we would like to reserve the ' + T.n + ' sponsorship tier (' + T.price + ').') + '">Reserve ' + T.n + ' on WhatsApp ↗</a><span class="mono">Opens a pre-filled message</span></div>';
+    var mt = document.getElementById('mt');
+    if (hasG && animate && !reduce) {
+      gsap.fromTo(mt, { scaleX: 0 }, { scaleX: have / BEN.length, duration: .9, ease: 'power3.out' });
+      gsap.from(panel.querySelectorAll('.bl li'), { y: 14, opacity: 0, duration: .45, ease: 'power2.out', stagger: .025 });
+    } else mt.style.transform = 'scaleX(' + (have / BEN.length) + ')';
+  }
+  tabs.forEach(function(t, idx){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      render(idx, true); if (window.__sync) window.__sync(idx);
+    });
+    t.addEventListener('keydown', function(e){
+      var n = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!n) return; e.preventDefault(); var nx = tabs[(idx + n + tabs.length) % tabs.length]; nx.focus(); nx.click();
+    });
+  });
+  render(0, false);
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.dataset.t), txt = el.textContent.trim();
+      function done(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1500); }
+      function sel(){ try { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} }
+      try { navigator.clipboard.writeText(txt).then(done, sel); } catch (e) { sel(); }
+    });
+  });
+
+  /* ---------- enquiry form: builds a WhatsApp message live ---------- */
+  (function(){
+    var $ = function(id){ return document.getElementById(id); };
+    var form = $('enq'); if (!form) return;
+    var prices = { Platinum: '₹1,50,000', Gold: '₹1,00,000', Silver: '₹50,000' };
+    function msg(){
+      var n = $('f-name').value.trim(), co = $('f-co').value.trim(), role = $('f-role').value.trim(), t = $('f-tier').value, m = $('f-msg').value.trim();
+      var who = (n || '[your name]') + (role ? ', ' + role : '') + ' at ' + (co || '[your company]');
+      var what = prices[t] ? 'the ' + t + ' sponsorship tier (' + prices[t] + ')' : 'an in-kind partnership';
+      return 'Hello Mumbai Builds team, I am ' + who + '. We are interested in ' + what + ' for the 7 February 2027 hackathon.' + (m ? ' ' + m : '');
+    }
+    function upd(){ var t = msg(); $('f-prev').textContent = t; $('f-wa').href = wa(t); }
+    form.addEventListener('input', upd); form.addEventListener('change', upd);
+    form.addEventListener('submit', function(e){ e.preventDefault(); });
+    $('f-copy').addEventListener('click', function(){
+      var b = this, t = msg();
+      function done(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy message'; }, 1500); }
+      try { navigator.clipboard.writeText(t).then(done, function(){}); } catch (e) {}
+    });
+    window.__sync = function(i){ $('f-tier').selectedIndex = i; upd(); };
+    upd();
+  })();
+
+  /* ---------- loader ---------- */
+  var L = document.getElementById('loader'), ln = document.getElementById('ldn'), lb = document.getElementById('ldbar');
+  function finish(){ L.classList.add('done'); setTimeout(function(){ L.style.display = 'none'; }, 1000); intro(); }
+  if (reduce) { L.style.display = 'none'; document.querySelectorAll('.stat b[data-count]').forEach(function(b){ /* static text already final */ }); }
+  else {
+    var t0 = performance.now(), dur = 1300;
+    (function tick(now){
+      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      ln.textContent = Math.round(e * 100); lb.style.width = (e * 100) + '%';
+      if (p < 1) requestAnimationFrame(tick); else setTimeout(finish, 120);
+    })(t0);
+  }
+})();
+</script>
