@@ -539,18 +539,18 @@ footer img{height:40px;width:auto}
     ]],
     ['Reach', [
       ['Registration campaign on student platforms', true, true, true],
-      ['WhatsApp community promotion', true, true, true],
+      ['Promotion in other WhatsApp communities', true, 'Some', false],
       ['Dedicated WhatsApp community', true, true, true]
     ]],
     ['On the day', [
-      ['Hoardings, standees and banners on site', true, true, false],
-      ['Logo on T-shirts', true, true, false],
+      ['Hoardings, standees and banners on site', true, 'Only one', false],
+      ['Logo on T-shirts', true, false, false],
       ['Swag in participant kits', true, true, false],
       ['Workshop space', true, false, false],
       ['Sponsor session', '20 min', '10 min', false]
     ]],
     ['Social media', [
-      ['Special posts, stories and ads', true, true, false],
+      ['Special posts, stories and ads', true, false, false],
       ['General posts, stories and ads', true, true, true],
       ['LinkedIn post tag', true, true, false],
       ['Special prize that tags your company', true, true, true]
@@ -576,13 +576,13 @@ footer img{height:40px;width:auto}
     var T = TIERS[i], have = 0;
     GROUPS.forEach(function(g){ g[1].forEach(function(b){ if (b[i + 1]) have++; }); });
     panel.style.setProperty('--c', T.c);
-    var colA = groupHtml(GROUPS[0], i) + groupHtml(GROUPS[1], i), colB = groupHtml(GROUPS[2], i) + groupHtml(GROUPS[3], i);
-    panel.innerHTML = '<div class="panel-h"><div><span class="mono">' + T.role + ' · ' + T.price + '</span><h3>' + T.n + '</h3><p>' + T.t + '</p></div><div class="count"><b>' + have + '<span style="color:var(--mute);font-size:.5em"> / ' + total + '</span></b><br><span class="mono">benefits</span></div></div><div class="meter"><i id="mt"></i></div><div class="cols"><div>' + colA + '</div><div>' + colB + '</div></div><div class="reserve"><a class="btn primary" target="_blank" rel="noopener" href="' + wa('Hello Mumbai Builds team, we would like to reserve the ' + T.n + ' sponsorship tier (' + T.price + ').') + '">Reserve ' + T.n + ' on WhatsApp ↗</a></div>';
-    var mt = document.getElementById('mt');
+    var vis = GROUPS.map(function(g){ return [g[0], g[1].filter(function(b){ return b[i + 1]; })]; }).filter(function(g){ return g[1].length; });
+    var half = have / 2, run = 0, colA = '', colB = '';
+    vis.forEach(function(g){ var h = groupHtml(g, i); if (run < half) colA += h; else colB += h; run += g[1].length; });
+    panel.innerHTML = '<div class="panel-h"><div><span class="mono">' + T.role + ' · ' + T.price + '</span><h3>' + T.n + '</h3><p>' + T.t + '</p></div><div class="count"><b>' + have + '</b><br><span class="mono">benefits</span></div></div><div class="cols"><div>' + colA + '</div><div>' + colB + '</div></div><div class="reserve"><a class="btn primary" target="_blank" rel="noopener" href="' + wa('Hello Mumbai Builds team, we would like to reserve the ' + T.n + ' sponsorship tier (' + T.price + ').') + '">Reserve ' + T.n + ' on WhatsApp ↗</a></div>';
     if (hasG && animate && !reduce) {
-      gsap.fromTo(mt, { scaleX: 0 }, { scaleX: have / total, duration: .9, ease: 'power3.out' });
       gsap.from(panel.querySelectorAll('.bl li'), { y: 12, opacity: 0, duration: .4, ease: 'power2.out', stagger: .02 });
-    } else mt.style.transform = 'scaleX(' + (have / total) + ')';
+    }
   }
   tabs.forEach(function(t, idx){
     t.addEventListener('click', function(){
